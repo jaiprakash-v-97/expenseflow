@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --chart-grid: #e2e8f0;
+    --chart-axis: #64748b;
+    --chart-tooltip-bg: #ffffff;
+    --chart-tooltip-border: #e2e8f0;
+    --chart-tooltip-text: #0f172a;
+    --chart-legend-color: #475569;
+    --chart-cursor-fill: #f1f5f9;
+  }
+
+  .dark {
+    --chart-grid: #334155;
+    --chart-axis: #94a3b8;
+    --chart-tooltip-bg: #111827;
+    --chart-tooltip-border: #334155;
+    --chart-tooltip-text: #f8fafc;
+    --chart-legend-color: #94a3b8;
+    --chart-cursor-fill: #1f2937;
+  }
+
+  body {
+    @apply bg-background text-secondary antialiased transition-colors duration-200;
+  }
+
+  .dark body {
+    background-color: #0F172A;
+    color: #F8FAFC;
+  }
+
+  /* Smooth theme transition for all elements */
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color;
+    transition-timing-function: ease;
+    transition-duration: 150ms;
+  }
+
+  /* Override transition for elements where it would cause janky animation */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+    transition-timing-function: ease;
+    transition-duration: 200ms;
+  }
+}
