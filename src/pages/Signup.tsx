@@ -148,6 +148,7 @@ export const Signup: React.FC = () => {
             <Input
               label="Email Address"
               type="email"
+              autoComplete="username"
               placeholder="alex@example.com"
               leftIcon={<Mail className="w-5 h-5 text-[#22C55E]" />}
               labelClassName="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] mb-1.5"
@@ -162,6 +163,7 @@ export const Signup: React.FC = () => {
             <Input
               label="Password"
               type="password"
+              autoComplete="new-password"
               placeholder="Create a strong password"
               leftIcon={<Lock className="w-5 h-5 text-[#22C55E]" />}
               labelClassName="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] mb-1.5"
@@ -176,6 +178,7 @@ export const Signup: React.FC = () => {
             <Input
               label="Confirm Password"
               type="password"
+              autoComplete="new-password"
               placeholder="Confirm your password"
               leftIcon={<Lock className="w-5 h-5 text-[#22C55E]" />}
               labelClassName="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] mb-1.5"

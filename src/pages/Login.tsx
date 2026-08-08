@@ -33,17 +33,36 @@ export const Login: React.FC = () => {
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
+      email: '',
+      password: '',
       rememberMe: false,
     }
   });
 
   useEffect(() => {
-    // Check if there is a remembered email
+    // ALWAYS initialize password field as empty string
+    setValue('password', '');
+
+    // Check if Remember Me is enabled and remembered email exists
+    const isRemembered = localStorage.getItem('expenseflow_remember_me') === 'true';
     const rememberedEmail = localStorage.getItem('expenseflow_remembered_email');
-    if (rememberedEmail) {
+
+    if (isRemembered && rememberedEmail) {
       setValue('email', rememberedEmail);
       setValue('rememberMe', true);
+    } else {
+      setValue('email', '');
+      setValue('rememberMe', false);
+      localStorage.removeItem('expenseflow_remembered_email');
+      localStorage.removeItem('expenseflow_remember_me');
     }
+
+    // Explicitly purge any password from storage
+    localStorage.removeItem('expenseflow_remembered_password');
+    localStorage.removeItem('password');
+    try {
+      sessionStorage.removeItem('password');
+    } catch (e) {}
   }, [setValue]);
 
   const onSubmit = async (data: LoginFormValues) => {
@@ -57,9 +76,15 @@ export const Login: React.FC = () => {
 
       if (data.rememberMe) {
         localStorage.setItem('expenseflow_remembered_email', data.email);
+        localStorage.setItem('expenseflow_remember_me', 'true');
       } else {
         localStorage.removeItem('expenseflow_remembered_email');
+        localStorage.removeItem('expenseflow_remember_me');
       }
+
+      // Ensure password is NEVER stored anywhere
+      localStorage.removeItem('expenseflow_remembered_password');
+      localStorage.removeItem('password');
 
       login(response.token, response.user);
       navigate('/dashboard');
@@ -179,7 +204,7 @@ export const Login: React.FC = () => {
         </div>
 
         {/* Login Form */}
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" autoComplete="off">
           <ErrorMessage message={apiError} />
 
           {/* Email Field */}
@@ -187,6 +212,7 @@ export const Login: React.FC = () => {
             <Input
               label="Email"
               type="email"
+              autoComplete="username"
               placeholder="name@company.com"
               leftIcon={<Mail className="w-5 h-5 text-[#4CAF50]" />}
               labelClassName="text-sm font-semibold text-[#1E293B] dark:text-[#F8FAFC] mb-1.5"
@@ -201,6 +227,7 @@ export const Login: React.FC = () => {
             <Input
               label="Password"
               type="password"
+              autoComplete="new-password"
               placeholder="••••••••"
               leftIcon={<Lock className="w-5 h-5 text-[#4CAF50]" />}
               labelClassName="text-sm font-semibold text-[#1E293B] dark:text-[#F8FAFC] mb-1.5"

@@ -35,7 +35,30 @@ export const tokenUtils = {
   },
 
   clearAuth: (): void => {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+      localStorage.removeItem('token');
+      localStorage.removeItem('auth_token');
+      localStorage.removeItem('user');
+      localStorage.removeItem('auth_user');
+      localStorage.removeItem('expenseflow_user_profile');
+      localStorage.removeItem('demo_user');
+      localStorage.removeItem('guest_user');
+      
+      // Passwords MUST NEVER be stored anywhere
+      localStorage.removeItem('expenseflow_remembered_password');
+      localStorage.removeItem('password');
+      
+      // If remember me is unchecked, remove stored email
+      if (localStorage.getItem('expenseflow_remember_me') !== 'true') {
+        localStorage.removeItem('expenseflow_remembered_email');
+        localStorage.removeItem('expenseflow_remember_me');
+      }
+
+      sessionStorage.clear();
+    } catch (e) {
+      console.error('Error clearing auth tokens from storage:', e);
+    }
   }
 };

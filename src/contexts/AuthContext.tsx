@@ -13,6 +13,8 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 const TOKEN_KEY = 'expenseflow_token';
 const USER_KEY = 'expenseflow_user';
+const REMEMBERED_EMAIL_KEY = 'expenseflow_remembered_email';
+const REMEMBER_ME_FLAG_KEY = 'expenseflow_remember_me';
 
 const OBSOLETE_KEYS = [
   'token',
@@ -22,14 +24,18 @@ const OBSOLETE_KEYS = [
   'expenseflow_user_profile',
   'demo_user',
   'guest_user',
+  'expenseflow_remembered_password',
+  'password',
+  'credentials',
 ];
 
 const purgeObsoleteKeys = () => {
   OBSOLETE_KEYS.forEach(key => {
     try {
       localStorage.removeItem(key);
+      sessionStorage.removeItem(key);
     } catch (e) {
-      console.error(`Failed to remove obsolete key: ${key}`, e);
+      console.error(`Failed to remove key: ${key}`, e);
     }
   });
 };
@@ -113,6 +119,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     purgeObsoleteKeys();
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
+
+    // If remember me is not enabled, remove remembered email
+    const isRemembered = localStorage.getItem(REMEMBER_ME_FLAG_KEY) === 'true';
+    if (!isRemembered) {
+      localStorage.removeItem(REMEMBERED_EMAIL_KEY);
+      localStorage.removeItem(REMEMBER_ME_FLAG_KEY);
+    }
+
+    try {
+      sessionStorage.clear();
+    } catch (e) {
+      console.error('Failed to clear sessionStorage on logout:', e);
+    }
 
     setAuthState({ user: null, token: null, isAuthenticated: false, isLoading: false });
     window.location.href = '/login';
